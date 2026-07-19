@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sony WH-1000XM6 | The Architecture of Silence</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Experience the cinematic reveal of the Sony WH-1000XM6 headphones. Explore an interactive 3D deconstruction, premium engineering showcase, and real-time Active Noise Cancellation simulation.">
+    <meta name="keywords" content="Sony, WH-1000XM6, Headphones, Active Noise Cancellation, Audiophile, Scrollytelling, premium tech">
+    <meta name="author" content="Sony Experience Lab">
+    
+    <!-- Open Graph Tags -->
+    <meta property="og:title" content="Sony WH-1000XM6 | The Architecture of Silence">
+    <meta property="og:description" content="Discover the next generation of sound. Explode the WH-1000XM6 into a floating engineering showcase.">
+    <meta property="og:type" content="website">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@300;400;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Global Error Catcher Overlay for debugging -->
+    <script>
+        window.addEventListener('error', function(e) {
+            const errorDiv = document.createElement('div');
+            errorDiv.style.position = 'fixed';
+            errorDiv.style.top = '10px';
+            errorDiv.style.left = '10px';
+            errorDiv.style.width = 'calc(100% - 20px)';
+            errorDiv.style.background = 'rgba(220, 38, 38, 0.95)';
+            errorDiv.style.color = '#ffffff';
+            errorDiv.style.padding = '20px';
+            errorDiv.style.borderRadius = '8px';
+            errorDiv.style.zIndex = '99999';
+            errorDiv.style.fontFamily = 'monospace';
+            errorDiv.style.fontSize = '14px';
+            errorDiv.style.lineHeight = '1.5';
+            errorDiv.style.whiteSpace = 'pre-wrap';
+            errorDiv.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+            errorDiv.innerHTML = '<strong>[JavaScript Error]</strong><br>' + e.message + '<br><em>at ' + e.filename + ':' + e.lineno + ':' + e.colno + '</em>';
+            document.body.appendChild(errorDiv);
+        });
+        window.addEventListener('unhandledrejection', function(e) {
+            const errorDiv = document.createElement('div');
+            errorDiv.style.position = 'fixed';
+            errorDiv.style.top = '10px';
+            errorDiv.style.left = '10px';
+            errorDiv.style.width = 'calc(100% - 20px)';
+            errorDiv.style.background = 'rgba(220, 38, 38, 0.95)';
+            errorDiv.style.color = '#ffffff';
+            errorDiv.style.padding = '20px';
+            errorDiv.style.borderRadius = '8px';
+            errorDiv.style.zIndex = '99999';
+            errorDiv.style.fontFamily = 'monospace';
+            errorDiv.style.fontSize = '14px';
+            errorDiv.style.lineHeight = '1.5';
+            errorDiv.style.whiteSpace = 'pre-wrap';
+            errorDiv.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+            errorDiv.innerHTML = '<strong>[Unhandled Promise Rejection]</strong><br>' + e.reason;
+            document.body.appendChild(errorDiv);
+        });
+    </script>
+</head>
+<body>
+    <!-- Ambient Space Nebula Glow Blobs -->
+    <div class="ambient-glow blob-1"></div>
+    <div class="ambient-glow blob-2"></div>
+
+    <!-- Film Grain Noise Overlay -->
+    <div class="noise-overlay" id="noise-overlay"></div>
+
+    <!-- Cinematic System Preloader -->
+    <div class="loader-container" id="loader">
+        <div class="loader-bg-ambient"></div>
+        <div class="loader-content">
+            <div class="sony-brand-loader">SONY</div>
+            <div class="loader-circle-wrapper">
+                <svg class="loader-circle-svg" viewBox="0 0 100 100">
+                    <circle class="loader-circle-bg" cx="50" cy="50" r="45"></circle>
+                    <circle class="loader-circle-progress" id="loader-progress-circle" cx="50" cy="50" r="45"></circle>
+                </svg>
+                <div class="loader-percentage" id="loader-percent">0%</div>
+            </div>
+            <div class="loader-status" id="loader-status-text">INITIALIZING QUANTUM ACOUSTICS ENGINE...</div>
+            <div class="loader-bar-wrapper">
+                <div class="loader-bar-fill" id="loader-bar-fill"></div>
+            </div>
+            <div class="loader-details">
+                <span class="loader-detail-left">SYS.STATUS: LOADING ASSETS</span>
+                <span class="loader-detail-right" id="loader-frame-count">0 / 240 FRAMES</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="navbar" id="navbar">
+        <div class="nav-left">
+            <svg class="sony-logo" viewBox="0 0 100 20" width="90" height="18" fill="currentColor">
+                <path d="M12.9 0H0v3.1h4.9v10.7H0v3.1h12.9v-3.1h-4.9V3.1h4.9V0zm17.9 0h-8.9v16.9h8.9c5.1 0 8.2-3.2 8.2-8.5S35.9 0 30.8 0zm-.3 13.8h-3.7V3.1h3.7c3.1 0 4.9 1.9 4.9 5.3s-1.8 5.4-4.9 5.4zm23.8-13.8h-4.3l-5.6 11.2L56.7 0H52l-5.1 11-5.1-11h-4.6l7.4 16.9h4.9l5.6-11.2 5.6 11.2h4.9L72.2 0zm11.3 0H74v16.9h3.6V9.4L83 16.9h4.3L81.2 8.3c3.2-.8 5.1-2.9 5.1-5.5.1-1.9-1.4-2.8-2.8-2.8zm-.8 6.4h-3.1V3.1h3.1c1.4 0 2.2.6 2.2 1.6s-.8 1.7-2.2 1.7zm13.1-6.4h-3.9v6.5L95.5 0H91v16.9h3.9v-6.5l4.5 6.5h4.5V0z"/>
+            </svg>
+            <span class="product-badge">XM6 LABS</span>
+        </div>
+        <div class="nav-center">
+            <span class="nav-product-name">WH-1000XM6</span>
+        </div>
+        <div class="nav-right">
+            <a href="#preorder-section" class="preorder-btn" id="nav-cta-btn">
+                <span>PRE-ORDER</span>
+                <div class="btn-glow-line"></div>
+            </a>
+        </div>
+    </header>
+
+    <!-- Interactive Sidebar Drawer for Engineering Hotspots -->
+    <div class="hotspot-drawer" id="hotspot-drawer">
+        <button class="drawer-close-btn" id="drawer-close">&times;</button>
+        <div class="drawer-header">
+            <span class="drawer-category" id="drawer-category">ENGINEERING ARCHITECTURE</span>
+            <h3 class="drawer-title" id="drawer-title">Transducer Core</h3>
+        </div>
+        <div class="drawer-body">
+            <div class="drawer-spec-grid">
+                <div class="drawer-spec-item">
+                    <span class="spec-label">SYSTEM TYPE</span>
+                    <span class="spec-val" id="drawer-spec-type">Dynamic Dome</span>
+                </div>
+                <div class="drawer-spec-item">
+                    <span class="spec-label">DIMENSION</span>
+                    <span class="spec-val" id="drawer-spec-dim">40 mm</span>
+                </div>
+            </div>
+            <p class="drawer-desc" id="drawer-desc">
+                The 40mm Liquid Crystal Polymer dome, reinforced with a carbon-fiber outer layer, provides outstanding high-frequency precision and response speed.
+            </p>
+            <div class="drawer-visual-panel">
+                <canvas class="drawer-mini-canvas" id="drawer-spec-canvas"></canvas>
+                <div class="visual-panel-overlay">DIAGNOSTIC VISUALIZATION ACTIVE</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scrollytelling Wrap -->
+    <div class="scrolly-container" id="scrolly-container">
+        <!-- Sticky Wrapper -->
+        <div class="sticky-wrapper" id="sticky-wrapper">
+            <!-- Canvas Render Target -->
+            <div class="canvas-container">
+                <canvas id="canvas-player"></canvas>
+            </div>
+
+            <!-- Left HUD: Chapter Guide -->
+            <div class="hud-panel hud-left" id="hud-chapters">
+                <div class="hud-header">CHAPTER GUIDE //</div>
+                <div class="chapter-list">
+                    <div class="chapter-item active" data-chapter="1">
+                        <span class="chapter-num">01</span>
+                        <span class="chapter-name">PROLOGUE</span>
+                    </div>
+                    <div class="chapter-item" data-chapter="2">
+                        <span class="chapter-num">02</span>
+                        <span class="chapter-name">DECONSTRUCTION</span>
+                    </div>
+                    <div class="chapter-item" data-chapter="3">
+                        <span class="chapter-num">03</span>
+                        <span class="chapter-name">ENGINEERING CORE</span>
+                    </div>
+                    <div class="chapter-item" data-chapter="4">
+                        <span class="chapter-num">04</span>
+                        <span class="chapter-name">SYNTHESIS</span>
+                    </div>
+                    <div class="chapter-item" data-chapter="5">
+                        <span class="chapter-num">05</span>
+                        <span class="chapter-name">THE VERDICT</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right HUD: System Diagnostics -->
+            <div class="hud-panel hud-right" id="hud-diagnostics">
+                <div class="hud-header">LIVE SYSTEM DIAGNOSTICS //</div>
+                <div class="diagnostics-list">
+                    <div class="diag-item">
+                        <span class="diag-label">SYSTEM STATE</span>
+                        <span class="diag-value glow-green" id="diag-state">ONLINE</span>
+                    </div>
+                    <div class="diag-item">
+                        <span class="diag-label">ANC ATTENUATE</span>
+                        <span class="diag-value" id="diag-anc">ANC: OFF</span>
+                    </div>
+                    <div class="diag-item">
+                        <span class="diag-label">AUDIO SOURCE</span>
+                        <span class="diag-value" id="diag-audio">990kbps LDAC</span>
+                    </div>
+                    <div class="diag-item">
+                        <span class="diag-label">POWER RESERVE</span>
+                        <span class="diag-value" id="diag-power">45 HRS</span>
+                    </div>
+                    <div class="diag-item text-mono">
+                        <span class="diag-label">SEQUENCE FRAME</span>
+                        <span class="diag-value" id="diag-frame">001 / 240</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Hotspots Overlay -->
+            <div class="hotspots-overlay" id="hotspots-overlay">
+                <!-- SVG layer for leader lines -->
+                <svg class="hotspot-lines-svg" id="hotspot-lines-svg"></svg>
+                
+                <!-- Dynamic Hotspot Dots (will be controlled by JS for display and clicks) -->
+                <div class="hotspot-dot" id="hotspot-transducer" style="left: 45%; top: 40%;" data-id="transducer">
+                    <div class="pulse-ring"></div>
+                    <div class="dot-core"></div>
+                    <div class="hotspot-tooltip">40mm Carbon Dome</div>
+                </div>
+                <div class="hotspot-dot" id="hotspot-processor" style="left: 60%; top: 58%;" data-id="processor">
+                    <div class="pulse-ring"></div>
+                    <div class="dot-core"></div>
+                    <div class="hotspot-tooltip">Dual V3 Processors</div>
+                </div>
+                <div class="hotspot-dot" id="hotspot-cushion" style="left: 35%; top: 62%;" data-id="cushion">
+                    <div class="pulse-ring"></div>
+                    <div class="dot-core"></div>
+                    <div class="hotspot-tooltip">Orthogonal Cushions</div>
+                </div>
+                <div class="hotspot-dot" id="hotspot-battery" style="left: 52%; top: 22%;" data-id="battery">
+                    <div class="pulse-ring"></div>
+                    <div class="dot-core"></div>
+                    <div class="hotspot-tooltip">Dual-Cell Battery</div>
+                </div>
+            </div>
+
+            <!-- Dynamic Storytelling Text Overlays -->
+            <div class="story-overlay" id="story-overlay">
+                <!-- Frame ranges will fade these in and out -->
+                <div class="story-block active" id="story-1">
+                    <div class="story-category">THE NEXT EVOLUTION</div>
+                    <h1 class="story-title">WH-1000XM6</h1>
+                    <p class="story-text">The Architecture of Silence. Reimagined to let you experience the absolute presence of sound.</p>
+                    <div class="scroll-prompt">
+                        <span class="arrow-down">↓</span>
+                        <span class="prompt-text">SCROLL TO DISASSEMBLE</span>
+                    </div>
+                </div>
+
+                <div class="story-block" id="story-2">
+                    <div class="story-category">PRECISION ENGINEERING</div>
+                    <h2 class="story-title">DECONSTRUCTION</h2>
+                    <p class="story-text">124 acoustic nodes isolated. Every frame, driver, and microphone re-engineered to structural perfection.</p>
+                </div>
+
+                <div class="story-block" id="story-3">
+                    <div class="story-category">ACOUSTIC CORE</div>
+                    <h2 class="story-title">THE ENGINE ROOM</h2>
+                    <p class="story-text">Click the interactive hotspots on the components to run diagnostics and inspect blueprint specifications.</p>
+                </div>
+
+                <div class="story-block" id="story-4">
+                    <div class="story-category">SYNTHESIS OF FORM</div>
+                    <h2 class="story-title">REASSEMBLING REALITY</h2>
+                    <p class="story-text">A complete acoustic seal. Orthogonal cushions align automatically to your jaw profile, creating the ultimate sound chamber.</p>
+                </div>
+            </div>
+
+            <!-- Soundscape Dashboard (Bottom Left Overlay) -->
+            <div class="soundscape-control" id="soundscape-control">
+                <button class="soundscape-toggle-btn" id="soundscape-toggle" aria-label="Toggle Sound Engine">
+                    <div class="sound-wave-icon" id="sound-icon-anim">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                    <span class="btn-text">INITIALIZE ACOUSTIC SIMULATOR</span>
+                </button>
+                <div class="soundscape-body" id="soundscape-body">
+                    <div class="soundscape-info">
+                        <span class="info-label">AMBIENT ACOUSTIC SIMULATION</span>
+                        <span class="info-desc">Hear the ANC filter out real-world background noise.</span>
+                    </div>
+                    <div class="anc-controls-row">
+                        <button class="anc-mode-btn active" id="anc-btn-off">PASSIVE (HUM)</button>
+                        <button class="anc-mode-btn" id="anc-btn-on">ACTIVE ANC ON</button>
+                    </div>
+                    <div class="visualizer-container">
+                        <canvas class="visualizer-canvas" id="soundscape-visualizer"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Checkout Overlay (Reveals near end of scroll sequence) -->
+            <div class="cta-overlay-wrapper" id="cta-overlay">
+                <div class="cta-card">
+                    <div class="cta-badge">AVAILABLE FOR PRE-ORDER</div>
+                    <h2 class="cta-title">SONY WH-1000XM6</h2>
+                    <div class="cta-price">$399.99</div>
+                    <p class="cta-description">
+                        Order now to secure the pinnacle of active noise cancellation, high-resolution wireless sound, and tailored ergonomic comfort. Ships Autumn 2026.
+                    </p>
+
+                    <!-- Color Variants Customizer -->
+                    <div class="color-customizer">
+                        <span class="color-label">SELECT FINISH: <span id="color-name">OBSIDIAN BLACK</span></span>
+                        <div class="color-swatches">
+                            <button class="swatch-btn active" data-color="obsidian" data-name="OBSIDIAN BLACK" style="background-color: #0b0b0d;" aria-label="Obsidian Black Finish"></button>
+                            <button class="swatch-btn" data-color="platinum" data-name="PLATINUM SILVER" style="background-color: #d1d5db;" aria-label="Platinum Silver Finish"></button>
+                            <button class="swatch-btn" data-color="titanium" data-name="TITANIUM BLUE" style="background-color: #1e3a8a;" aria-label="Titanium Blue Finish"></button>
+                        </div>
+                    </div>
+
+                    <!-- Pre-Order Direct Action -->
+                    <button class="cta-submit-btn" id="cta-order-now">
+                        <span>CONFIRM PRE-ORDER</span>
+                        <div class="submit-glow"></div>
+                    </button>
+                    <div class="cta-footer">30-DAY RISK-FREE HOME TRIAL // FREE GLOBAL EXPRESS SHIPPING</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Color Data Array and Custom Application Script -->
+    <script src="app.js"></script>
+</body>
+</html>

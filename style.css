@@ -1,0 +1,1407 @@
+/* ==========================================================================
+   Sony WH-1000XM6 Cinematic Scrollytelling Design System
+   ========================================================================== */
+
+:root {
+    /* Color Palette */
+    --bg-primary: #000000;
+    --bg-secondary: #0a0a0c;
+    --bg-glass: rgba(10, 10, 12, 0.75);
+    --border-glass: rgba(255, 255, 255, 0.08);
+    --border-glass-hover: rgba(255, 255, 255, 0.15);
+
+    --text-primary: rgba(255, 255, 255, 0.95);
+    --text-secondary: rgba(255, 255, 255, 0.6);
+    --text-muted: rgba(255, 255, 255, 0.35);
+
+    --accent-blue: #0050FF;
+    --accent-blue-glow: rgba(0, 80, 255, 0.35);
+    --accent-green: #00ff66;
+    --accent-green-glow: rgba(0, 255, 102, 0.25);
+
+    /* Font Families */
+    --font-heading: 'Sora', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+
+    /* Easing Functions */
+    --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+html,
+body {
+    width: 100%;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Custom Premium Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #222226;
+    border-radius: 3px;
+    border: 1px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-blue);
+}
+
+.noise-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.ambient-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob-1 {
+    width: 50vw;
+    height: 50vw;
+    top: -10%;
+    left: -10%;
+    background: radial-gradient(circle, var(--accent-blue) 0%, rgba(0, 0, 0, 0) 80%);
+    animation: blobFloat1 18s ease-in-out infinite alternate;
+}
+
+.blob-2 {
+    width: 60vw;
+    height: 60vw;
+    bottom: -15%;
+    right: -10%;
+    background: radial-gradient(circle, #a855f7 0%, rgba(0, 0, 0, 0) 80%);
+    animation: blobFloat2 24s ease-in-out infinite alternate;
+}
+
+.cursor-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0, 80, 255, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    mix-blend-mode: screen;
+}
+
+@keyframes blobFloat1 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(8%, 10%) scale(1.1);
+    }
+}
+
+@keyframes blobFloat2 {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(-8%, -10%) scale(1.15);
+    }
+}
+
+/* ==========================================================================
+   Cinematic System Preloader
+   ========================================================================== */
+.loader-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 10000;
+    background-color: #000000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 1.2s var(--ease-premium), visibility 1.2s var(--ease-premium);
+}
+
+.loader-container.loaded {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loader-bg-ambient {
+    position: absolute;
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--accent-blue-glow) 0%, rgba(0, 0, 0, 0) 70%);
+    filter: blur(80px);
+    opacity: 0.6;
+    animation: loaderGlowPulse 6s ease-in-out infinite alternate;
+}
+
+.loader-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    max-width: 480px;
+}
+
+.sony-brand-loader {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.6em;
+    color: #ffffff;
+    text-indent: 0.6em;
+    margin-bottom: 3.5rem;
+    opacity: 0.9;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.loader-circle-wrapper {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    margin-bottom: 2.5rem;
+}
+
+.loader-circle-svg {
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.loader-circle-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.03);
+    stroke-width: 2.5;
+}
+
+.loader-circle-progress {
+    fill: none;
+    stroke: var(--accent-blue);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 283;
+    /* 2 * PI * r (r=45) */
+    stroke-dashoffset: 283;
+    transition: stroke-dashoffset 0.1s linear;
+    filter: drop-shadow(0 0 6px var(--accent-blue));
+}
+
+.loader-percentage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-mono);
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.loader-status {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    height: 20px;
+}
+
+.loader-bar-wrapper {
+    width: 100%;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 1px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.loader-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), #00d2ff);
+    transition: width 0.1s linear;
+}
+
+.loader-details {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+}
+
+@keyframes loaderGlowPulse {
+    0% {
+        transform: scale(0.9) rotate(0deg);
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: scale(1.1) rotate(45deg);
+        opacity: 0.7;
+    }
+}
+
+/* ==========================================================================
+   Navigation Bar (Header)
+   ========================================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 3.5rem;
+    z-index: 100;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
+    backdrop-filter: blur(0px);
+    /* Updates on scroll in JS */
+    border-bottom: 1px solid transparent;
+    transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+}
+
+.navbar.scrolled {
+    background: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    border-bottom-color: var(--border-glass);
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.sony-logo {
+    color: #ffffff;
+    opacity: 0.9;
+    letter-spacing: 0.05em;
+    transition: opacity 0.3s ease;
+}
+
+.sony-logo:hover {
+    opacity: 1;
+}
+
+.product-badge {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    padding: 2.5px 7px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.nav-product-name {
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    color: #ffffff;
+    opacity: 0.75;
+    text-indent: 0.25em;
+}
+
+.preorder-btn {
+    position: relative;
+    display: inline-block;
+    padding: 0.55rem 1.4rem;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #ffffff;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.preorder-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.preorder-btn:hover {
+    border-color: var(--accent-blue);
+    background: rgba(0, 80, 255, 0.1);
+}
+
+.btn-glow-line {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.15) 50%, rgba(255, 255, 255, 0) 100%);
+    transform: skewX(-25deg);
+    transition: left 0.6s ease;
+}
+
+.preorder-btn:hover .btn-glow-line {
+    left: 150%;
+}
+
+/* ==========================================================================
+   Scrollytelling Container Setup
+   ========================================================================== */
+.scrolly-container {
+    position: relative;
+    width: 100%;
+    height: 900vh;
+    /* Provides depth for scroll mapping */
+    z-index: 10;
+}
+
+.sticky-wrapper {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #000000;
+    transition: background-color 0.8s cubic-bezier(0.215, 0.61, 0.355, 1);
+    z-index: 2;
+}
+
+.canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+}
+
+#canvas-player {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: filter 0.6s ease;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   Double HUD Panels (Heads-Up Display)
+   ========================================================================== */
+.hud-panel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1.5rem;
+    backdrop-filter: blur(12px);
+    width: 250px;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.hud-panel:hover {
+    border-color: var(--border-glass-hover);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.hud-left {
+    left: 3.5rem;
+}
+
+.hud-right {
+    right: 3.5rem;
+}
+
+.hud-header {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border-glass);
+    padding-bottom: 0.6rem;
+    margin-bottom: 1rem;
+}
+
+/* HUD Left: Chapters */
+.chapter-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.chapter-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0.3;
+    transition: opacity 0.4s, transform 0.4s var(--ease-premium);
+    cursor: pointer;
+}
+
+.chapter-item.active {
+    opacity: 1;
+    transform: translateX(4px);
+}
+
+.chapter-num {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+.chapter-name {
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+}
+
+/* HUD Right: Live Diagnostics */
+.diagnostics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.diag-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.diag-label {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+}
+
+.diag-value {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+}
+
+.glow-green {
+    color: var(--accent-green);
+    text-shadow: 0 0 8px var(--accent-green-glow);
+}
+
+.text-mono {
+    font-family: var(--font-mono) !important;
+}
+
+/* ==========================================================================
+   Storytelling Text Overlays
+   ========================================================================== */
+.story-overlay {
+    position: absolute;
+    bottom: 5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 680px;
+    text-align: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.story-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+}
+
+.story-block.active {
+    position: relative;
+    pointer-events: auto;
+}
+
+.story-category {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    color: var(--accent-blue);
+    text-shadow: 0 0 10px var(--accent-blue-glow);
+    margin-bottom: 0.8rem;
+    text-indent: 0.35em;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 1s var(--ease-premium) 0.05s, transform 1s var(--ease-premium) 0.05s;
+}
+
+.story-block.active .story-category {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.story-title {
+    font-family: var(--font-heading);
+    font-size: 2.25rem;
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: #ffffff;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s var(--ease-premium) 0.12s, transform 1.2s var(--ease-premium) 0.12s, letter-spacing 1.5s var(--ease-premium) 0.12s;
+}
+
+.story-block.active .story-title {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: 0.08em;
+}
+
+.story-text {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    max-width: 580px;
+    margin: 0 auto;
+    font-weight: 300;
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 1.4s var(--ease-premium) 0.22s, transform 1.4s var(--ease-premium) 0.22s;
+}
+
+.story-block.active .story-text {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-prompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 2rem;
+    opacity: 0.7;
+    animation: promptPulse 2s infinite alternate;
+}
+
+.arrow-down {
+    font-size: 1.1rem;
+    color: var(--accent-blue);
+    margin-bottom: 0.25rem;
+}
+
+.prompt-text {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+}
+
+@keyframes promptPulse {
+    0% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translateY(8px);
+        opacity: 0.9;
+    }
+}
+
+/* ==========================================================================
+   Interactive Engineering Hotspots
+   ========================================================================== */
+.hotspots-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s var(--ease-premium);
+}
+
+.hotspots-overlay.active {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+.hotspot-lines-svg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 19;
+}
+
+.hotspot-line-path {
+    fill: none;
+    stroke: var(--accent-blue);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 4;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.hotspot-line-path.active {
+    opacity: 0.6;
+}
+
+.hotspot-dot {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 22;
+}
+
+.dot-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 8px;
+    height: 8px;
+    background-color: var(--accent-blue);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-blue);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.pulse-ring {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 1px solid var(--accent-blue);
+    border-radius: 50%;
+    opacity: 1;
+    animation: hotspotPulse 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+}
+
+.hotspot-dot:hover .dot-core {
+    transform: translate(-50%, -50%) scale(1.5);
+    background-color: #ffffff;
+}
+
+.hotspot-tooltip {
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) translateY(5px);
+    background: rgba(10, 10, 12, 0.9);
+    border: 1px solid var(--border-glass);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.08em;
+    color: #ffffff;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, transform 0.3s;
+    backdrop-filter: blur(6px);
+}
+
+.hotspot-dot:hover .hotspot-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+@keyframes hotspotPulse {
+    0% {
+        transform: scale(0.4);
+        opacity: 0.9;
+    }
+
+    80% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+/* ==========================================================================
+   Engineering Hotspot Sidebar Drawer
+   ========================================================================== */
+.hotspot-drawer {
+    position: fixed;
+    top: 0;
+    right: -380px;
+    width: 350px;
+    height: 100vh;
+    z-index: 1010;
+    background: rgba(8, 8, 10, 0.85);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--border-glass);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.6s var(--ease-premium);
+    transform: translate3d(0, 0, 0);
+}
+
+.hotspot-drawer.open {
+    transform: translate3d(-380px, 0, 0);
+}
+
+.drawer-close-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    font-size: 1.75rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.drawer-close-btn:hover {
+    color: #ffffff;
+}
+
+.drawer-header {
+    margin-top: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.drawer-category {
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--accent-blue);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.drawer-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.drawer-spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    border-top: 1px solid var(--border-glass);
+    border-bottom: 1px solid var(--border-glass);
+    padding: 1.25rem 0;
+    margin-bottom: 1.5rem;
+}
+
+.drawer-spec-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+}
+
+.spec-label {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.spec-val {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.drawer-desc {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+.drawer-visual-panel {
+    position: relative;
+    flex-grow: 1;
+    max-height: 250px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border-glass);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer-mini-canvas {
+    width: 100%;
+    height: 100%;
+    flex-grow: 1;
+    background-color: #020203;
+}
+
+.visual-panel-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 6px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: 0.1em;
+    color: var(--accent-green);
+    background: rgba(0, 0, 0, 0.7);
+    border-top: 1px solid var(--border-glass);
+}
+
+/* ==========================================================================
+   Soundscape Dashboard & Audio visualizer
+   ========================================================================== */
+.soundscape-control {
+    position: absolute;
+    bottom: 3.5rem;
+    left: 3.5rem;
+    z-index: 10;
+    pointer-events: auto;
+}
+
+.soundscape-toggle-btn {
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 0.5rem 1.25rem;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: background 0.3s, border-color 0.3s;
+    backdrop-filter: blur(12px);
+}
+
+.soundscape-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--border-glass-hover);
+}
+
+.sound-wave-icon {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 12px;
+    width: 16px;
+}
+
+.sound-wave-icon span {
+    display: block;
+    width: 2px;
+    background-color: var(--accent-blue);
+    border-radius: 1px;
+    height: 20%;
+    transition: height 0.15s ease;
+}
+
+/* Animated State */
+.sound-wave-icon.playing span {
+    animation: waveRise 1.2s ease-in-out infinite;
+}
+
+.sound-wave-icon.playing span:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.sound-wave-icon.playing span:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+.sound-wave-icon.playing span:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.sound-wave-icon.playing span:nth-child(4) {
+    animation-delay: 0.5s;
+}
+
+@keyframes waveRise {
+
+    0%,
+    100% {
+        height: 20%;
+    }
+
+    50% {
+        height: 100%;
+    }
+}
+
+.soundscape-body {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    left: 0;
+    width: 280px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px;
+    padding: 1rem;
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: opacity 0.4s var(--ease-premium), transform 0.4s var(--ease-premium);
+}
+
+.soundscape-body.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.soundscape-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.info-label {
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    color: var(--accent-blue);
+    letter-spacing: 0.05em;
+}
+
+.info-desc {
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    font-weight: 300;
+}
+
+.anc-controls-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.5rem;
+}
+
+.anc-mode-btn {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-glass);
+    border-radius: 6px;
+    padding: 0.4rem 0;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.anc-mode-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.anc-mode-btn.active {
+    color: #000000;
+    background: #ffffff;
+    border-color: #ffffff;
+    font-weight: 600;
+}
+
+.visualizer-container {
+    width: 100%;
+    height: 45px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.soundscape-visualizer {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ==========================================================================
+   Final CTA overlay Block
+   ========================================================================== */
+.cta-overlay-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 8%;
+    z-index: 30;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s var(--ease-premium);
+}
+
+.cta-overlay-wrapper.active {
+    pointer-events: auto;
+    opacity: 1;
+}
+
+.cta-card {
+    width: 100%;
+    max-width: 440px;
+    background: var(--bg-glass);
+    border: 1px solid var(--border-glass);
+    border-radius: 16px;
+    padding: 2.5rem 2.25rem;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    transform: translateY(20px);
+    transition: transform 0.8s var(--ease-premium), border-color 0.3s;
+}
+
+.cta-overlay-wrapper.active .cta-card {
+    transform: translateY(0);
+}
+
+.cta-card:hover {
+    border-color: var(--border-glass-hover);
+}
+
+.cta-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    color: var(--accent-blue);
+    padding: 4px 10px;
+    background: rgba(0, 80, 255, 0.08);
+    border: 1px solid rgba(0, 80, 255, 0.2);
+    border-radius: 4px;
+    margin-bottom: 1.25rem;
+}
+
+.cta-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.cta-price {
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-weight: 500;
+    margin-bottom: 1.25rem;
+}
+
+.cta-description {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+    font-weight: 300;
+}
+
+/* Color Customizer */
+.color-customizer {
+    margin-bottom: 2.25rem;
+}
+
+.color-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+}
+
+.color-swatches {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.swatch-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.swatch-btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 6px;
+    height: 6px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.swatch-btn.active {
+    border-color: var(--accent-blue);
+    transform: scale(1.15);
+}
+
+.swatch-btn.active::after {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.swatch-btn:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+}
+
+/* Order Button */
+.cta-submit-btn {
+    position: relative;
+    width: 100%;
+    padding: 1.1rem 0;
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: #ffffff;
+    background: var(--accent-blue);
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 80, 255, 0.3);
+    transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+
+.cta-submit-btn span {
+    position: relative;
+    z-index: 2;
+}
+
+.cta-submit-btn:hover {
+    background: #1a62ff;
+    box-shadow: 0 12px 30px rgba(0, 80, 255, 0.5);
+    transform: translateY(-2px);
+}
+
+.cta-submit-btn:active {
+    transform: translateY(1px);
+}
+
+.submit-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.6s ease;
+    pointer-events: none;
+}
+
+.cta-submit-btn:hover .submit-glow {
+    transform: translate(-50%, -50%) scale(1.5);
+}
+
+.cta-footer {
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-top: 1.25rem;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 1200px) {
+    .navbar {
+        padding: 0 2rem;
+    }
+
+    .hud-left {
+        left: 2rem;
+        width: 220px;
+    }
+
+    .hud-right {
+        right: 2rem;
+        width: 220px;
+    }
+
+    .soundscape-control {
+        left: 2rem;
+        bottom: 2rem;
+    }
+}
+
+@media (max-width: 991px) {
+    .hud-panel {
+        display: none;
+        /* Hide standard HUD on tablet/mobile to avoid clutter */
+    }
+
+    .story-title {
+        font-size: 1.75rem;
+    }
+
+    .story-text {
+        font-size: 0.85rem;
+    }
+
+    .cta-overlay-wrapper {
+        padding-right: 0;
+        justify-content: center;
+    }
+
+    .cta-card {
+        max-width: 380px;
+        padding: 2rem 1.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .navbar {
+        padding: 0 1.25rem;
+    }
+
+    .nav-left {
+        gap: 0.5rem;
+    }
+
+    .sony-logo {
+        width: 70px;
+    }
+
+    .product-badge {
+        display: none;
+    }
+
+    .story-overlay {
+        bottom: 7.5rem;
+    }
+
+    .story-title {
+        font-size: 1.4rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .story-text {
+        font-size: 0.8rem;
+    }
+
+    .scroll-prompt {
+        margin-top: 1.25rem;
+    }
+
+    .soundscape-control {
+        left: 1.25rem;
+        bottom: 1.25rem;
+        width: calc(100% - 2.5rem);
+    }
+
+    .soundscape-toggle-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .soundscape-body {
+        width: 100%;
+    }
+
+    .cta-card {
+        max-width: calc(100% - 2.5rem);
+        margin: 0 1.25rem;
+        padding: 1.5rem 1.25rem;
+    }
+}
